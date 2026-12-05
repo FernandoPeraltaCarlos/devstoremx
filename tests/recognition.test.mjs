@@ -57,3 +57,9 @@ test('recognition-post: la entrada publica el alcance local y las fuentes', () =
   assert.doesNotMatch(raw, /Janice|lnkd\.in/);
   assert.ok((body.match(/^## /gm) ?? []).length >= 8, 'ocho secciones H2');
 });
+
+test('home-includes-recognition: la sección vive entre Sobre nosotros y el video', () => {
+  const index = readFileSync('src/pages/index.astro', 'utf8');
+  assert.match(index, /import Recognition from '\.\.\/components\/sections\/Recognition\.astro';/);
+  assert.match(index, /<About \/><Recognition \/><Video \/>/);
+});
