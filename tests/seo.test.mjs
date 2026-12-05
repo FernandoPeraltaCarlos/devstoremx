@@ -440,6 +440,7 @@ test('el footer enlaza las redes sociales con iconos del sistema', () => {
     assert.match(icon, new RegExp(`\\b${link.icon}:`));
   }
   assert.equal(socialLinks.find((link) => link.name === 'TikTok')?.handle, '@devstoremx_');
+  assert.equal(socialLinks.find((link) => link.name === 'Facebook')?.href, 'https://www.facebook.com/profile.php?id=100084703497018');
   const graph = buildStructuredGraph({ origin, pathname: '/', variant: 'home' });
   const organization = graph['@graph'].find((node) => Array.isArray(node['@type']) && node['@type'].includes('Organization'));
   for (const link of socialLinks) assert.ok(organization.sameAs.includes(link.href), link.href);

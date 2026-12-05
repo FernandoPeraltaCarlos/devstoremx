@@ -225,7 +225,7 @@ export const site = {
 export const socialLinks = [
   { name: 'TikTok', handle: '@devstoremx_', href: 'https://www.tiktok.com/@devstoremx_', icon: 'tiktok' },
   { name: 'Instagram', handle: 'devstoremx', href: 'https://www.instagram.com/devstoremx/', icon: 'instagram' },
-  { name: 'Facebook', handle: 'devstoremx', href: 'https://www.facebook.com/devstoremx', icon: 'facebook' },
+  { name: 'Facebook', handle: 'devstoremx', href: 'https://www.facebook.com/profile.php?id=100084703497018', icon: 'facebook' },
   { name: 'LinkedIn', handle: 'devstoremx', href: site.linkedinUrl, icon: 'linkedin' },
 ] as const;
 
