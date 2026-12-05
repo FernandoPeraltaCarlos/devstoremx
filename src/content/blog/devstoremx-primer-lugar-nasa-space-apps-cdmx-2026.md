@@ -10,7 +10,7 @@ author: fernando-peralta
 publishedAt: 2026-12-05
 updatedAt: 2026-12-05
 heroImage: /blog/nasa-space-apps-cdmx-2026.webp
-heroImageAlt: Seis integrantes de Devstoremx con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.
+heroImageAlt: Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.
 heroImageCredit: "Foto: equipo Devstoremx en la sede CDMX, Facultad de Ingeniería de la UNAM."
 category: Noticias
 relatedService: apps-web
@@ -71,8 +71,8 @@ En 48 horas no se resuelve un producto completo. Se resuelve una hipótesis: que
 El equipo del reto estuvo formado por seis personas:
 
 - [Fernando Daniel Peralta Carlos](/equipo/fernando-peralta), capitán y líder técnico.
-- [Adad Hazel Vázquez Peña](/equipo/hazel-vazquez), desarrollo full stack.
-- [Claudia Miriam Medina Durán](/equipo/miriam-medina), desarrollo full stack.
+- Adad Hazel Vázquez Peña, desarrollo full stack.
+- Claudia Miriam Medina Durán, desarrollo full stack.
 - Angélica Hernández Jaimes.
 - Abril Herrera.
 - Thania Elizabeth Arredondo Palacios.

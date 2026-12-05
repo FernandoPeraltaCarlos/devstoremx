@@ -1,6 +1,7 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
+import { authorPath } from '../../data/authors';
 import { spaceApps2026 } from '../../data/recognition';
 
 const { image, team, sources } = spaceApps2026;
@@ -46,14 +47,18 @@ const press = sources.filter((source) => source.outlet !== 'LinkedIn');
         <div>
           <p class="eyebrow text-brand">Equipo</p>
           <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.9375rem] leading-6 text-ink">
-            {team.map((member, index) => (
-              <span class="inline-flex items-baseline gap-2">
-                {index > 0 && <span aria-hidden="true" class="text-line-strong">·</span>}
-                {member.profileSlug
-                  ? <a href={`/equipo/${member.profileSlug}`} class="font-semibold text-brand underline decoration-line underline-offset-4 hover:text-primary-hover">{member.name}</a>
-                  : <span>{member.name}</span>}
-              </span>
-            ))}
+            {team.map((member, index) => {
+              // /equipo solo publica perfiles con página propia; el resto queda como texto.
+              const href = member.profileSlug ? authorPath(member.profileSlug) : undefined;
+              return (
+                <span class="inline-flex min-w-0 items-baseline gap-2">
+                  {index > 0 && <span aria-hidden="true" class="text-line-strong">·</span>}
+                  {href
+                    ? <a href={href} class="font-semibold text-brand underline decoration-line underline-offset-4 hover:text-primary-hover">{member.name}</a>
+                    : <span>{member.name}</span>}
+                </span>
+              );
+            })}
           </p>
         </div>
         <div class="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">

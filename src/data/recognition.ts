@@ -57,7 +57,7 @@ export const spaceApps2026: Recognition = {
   // D5: sin URL pública estable. No se enlaza el acortador lnkd.in.
   image: {
     src: '/reconocimientos/nasa-space-apps-cdmx-2026.webp',
-    alt: 'Seis integrantes del equipo de Devstoremx con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.',
+    alt: 'Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.',
     credit: 'Foto: equipo Devstoremx en la sede CDMX, Facultad de Ingeniería de la UNAM.',
   },
   team: [

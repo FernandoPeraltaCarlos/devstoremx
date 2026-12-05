@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { authorPath } from '../src/data/authors.ts';
 import { spaceApps2026 } from '../src/data/recognition.ts';
 
 function strings(value, found = []) {
@@ -18,7 +19,7 @@ test('recognition-scope: el alcance es la sede CDMX, nunca una victoria global',
   }
 });
 
-test('recognition-team: seis integrantes y solo tres con perfil', () => {
+test('recognition-team: seis integrantes y tres slugs de perfil previstos', () => {
   assert.equal(spaceApps2026.team.length, 6);
   assert.equal(spaceApps2026.team.some((member) => /Janice/.test(member.name)), false);
   const slugs = spaceApps2026.team.map((member) => member.profileSlug).filter(Boolean);
@@ -56,10 +57,15 @@ test('recognition-post: la entrada publica el alcance local y las fuentes', () =
   }
   assert.doesNotMatch(raw, /Janice|lnkd\.in/);
   assert.ok((body.match(/^## /gm) ?? []).length >= 8, 'ocho secciones H2');
+  for (const [, slug] of body.matchAll(/\]\(\/equipo\/([^)]+)\)/g)) {
+    assert.equal(Boolean(authorPath(slug)), true, `perfil de equipo inexistente: ${slug}`);
+  }
 });
 
 test('home-includes-recognition: la sección vive entre Sobre nosotros y el video', () => {
   const index = readFileSync('src/pages/index.astro', 'utf8');
   assert.match(index, /import Recognition from '\.\.\/components\/sections\/Recognition\.astro';/);
   assert.match(index, /<About \/><Recognition \/><Video \/>/);
+  const component = readFileSync('src/components/sections/Recognition.astro', 'utf8');
+  assert.match(component, /authorPath\(member\.profileSlug\)/);
 });
