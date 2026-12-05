@@ -14,6 +14,8 @@ function strings(value, found = []) {
 test('recognition-scope: el alcance es la sede CDMX, nunca una victoria global', () => {
   assert.match(spaceApps2026.award, /CDMX|Ciudad de México/);
   assert.match(spaceApps2026.shortAward, /CDMX|Ciudad de México/);
+  assert.equal(spaceApps2026.startDate, '2026-11-14');
+  assert.equal(spaceApps2026.endDate, '2026-11-15');
   for (const value of strings(spaceApps2026)) {
     assert.doesNotMatch(value, /gan(ó|amos) (el )?NASA Space Apps(?! .*(CDMX|Ciudad de México))/i);
   }
@@ -52,6 +54,9 @@ test('recognition-post: la entrada publica el alcance local y las fuentes', () =
   assert.match(frontmatter, /^metaTitle: .*(?:CDMX|Ciudad de México)/m);
   assert.match(frontmatter, /^metaDescription: .*(?:CDMX|Ciudad de México)/m);
   assert.match(frontmatter, /^h1: .*(?:CDMX|Ciudad de México)/m);
+  assert.match(frontmatter, /^recognition: nasa-space-apps-cdmx-2026$/m);
+  const metaDescription = frontmatter.match(/^metaDescription: "(.*)"$/m)?.[1] ?? '';
+  assert.ok(metaDescription.length <= 160, `metaDescription: ${metaDescription.length}`);
   for (const source of spaceApps2026.sources) {
     assert.equal(raw.includes(source.url), true, source.url);
   }
@@ -69,4 +74,7 @@ test('home-includes-recognition: la sección vive arriba de Sobre nosotros', () 
   assert.match(index, /<DashboardShowcase \/><Recognition \/><About \/>/);
   const component = readFileSync('src/components/sections/Recognition.astro', 'utf8');
   assert.match(component, /href=\{officialTeamUrl\}/);
+  assert.match(component, /En medios:/);
+  assert.match(component, /srcset=\{`\$\{image\.srcSmall\}/);
+  assert.equal(existsSync(`public${spaceApps2026.image.srcSmall}`), true);
 });

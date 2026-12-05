@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { defaultTitle, metaDescription, navigation, services, site } from '../src/data/landing.ts';
 import { buildStructuredGraph } from '../src/lib/structured-data.ts';
+import { sortRelatedPosts } from '../src/lib/blog.ts';
+import { spaceApps2026 } from '../src/data/recognition.ts';
 import { canonicalPathname, isIndexableUrl, portfolioIsPublic, sitemapLastmod } from '../src/lib/seo.ts';
 import { blogRedirects } from '../src/data/blog-redirects.ts';
 
@@ -227,7 +229,49 @@ test('un artículo identifica al autor y lo enlaza a su página de perfil', () =
   assert.equal(webpage.primaryImageOfPage.url, article.image);
   assert.equal(webpage.primaryImageOfPage.caption, 'Laptop con el esquema de un sitio web.');
   assert.equal(nodes.some((node) => node['@type'] === 'HowTo'), false);
+  assert.equal(nodes.some((node) => node['@type'] === 'Event'), false);
   assert.equal(nodes.find((node) => node['@type'] === 'FAQPage').mainEntity[0].name, '¿Debo rehacer todo?');
+});
+
+test('la entrada del reconocimiento describe el evento, el proyecto y la prensa', () => {
+  const graph = buildStructuredGraph({
+    origin,
+    pathname: '/blog/devstoremx-primer-lugar-nasa-space-apps-cdmx-2026',
+    variant: 'article',
+    article: {
+      headline: 'Primer lugar en la sede Ciudad de México del NASA Space Apps Challenge 2026',
+      datePublished: new Date('2026-12-05'),
+      dateModified: new Date('2026-12-05'),
+      authorSlug: 'fernando-peralta',
+      recognition: 'nasa-space-apps-cdmx-2026',
+    },
+  });
+  const nodes = graph['@graph'];
+  const article = nodes.find((node) => node['@type'] === 'BlogPosting');
+  const event = nodes.find((node) => node['@id'] === `${origin}/#nasa-space-apps-cdmx-2026`);
+  const project = nodes.find((node) => node['@id'] === `${origin}/#earth-trends`);
+  assert.equal(event['@type'], 'Event');
+  assert.equal(event.startDate, '2026-11-14');
+  assert.equal(event.endDate, '2026-11-15');
+  assert.equal(event.location.name, 'Anexo de la Facultad de Ingeniería de la UNAM');
+  assert.equal(event.organizer.name, 'Asociación Aeroespacial de la Facultad de Ingeniería (AAFI)');
+  assert.equal(project['@type'], 'CreativeWork');
+  assert.equal(project.name, 'Earth Trends');
+  assert.equal(project.award, spaceApps2026.award);
+  assert.equal(project.contributor.length, 6);
+  assert.deepEqual(article.mentions, [{ '@id': event['@id'] }, { '@id': project['@id'] }]);
+  assert.equal(article.citation.length, 2);
+  assert.equal(article.citation[0].url, spaceApps2026.sources[0].url);
+  assert.equal(article.citation[1].publisher.name, 'La Crónica de Hoy');
+});
+
+test('las noticias van después de las guías en las entradas relacionadas de servicios', () => {
+  const posts = [
+    { id: 'noticia', data: { category: 'Noticias', updatedAt: new Date('2026-12-05') } },
+    { id: 'guia-vieja', data: { category: 'Páginas web', updatedAt: new Date('2026-10-01') } },
+    { id: 'guia-nueva', data: { category: 'Apps web', updatedAt: new Date('2026-11-01') } },
+  ];
+  assert.deepEqual(sortRelatedPosts(posts).map((post) => post.id), ['guia-nueva', 'guia-vieja', 'noticia']);
 });
 
 test('el índice del blog identifica al autor y las portadas de sus entradas', () => {
@@ -355,6 +399,7 @@ test('el perfil de Fernando es una ProfilePage con su persona, sin duplicar nodo
   assert.equal(people[0].url, `${origin}/equipo/fernando-peralta`);
   assert.ok(people[0].sameAs.includes('https://github.com/fernandoperaltacarlos'));
   assert.ok(people[0].knowsAbout.includes('Shopify'));
+  assert.deepEqual(people[0].award, [spaceApps2026.award]);
 });
 
 test('el perfil de autor presenta proyectos locales y conserva el enlace al portafolio personal', () => {
@@ -364,6 +409,8 @@ test('el perfil de autor presenta proyectos locales y conserva el enlace al port
   assert.match(profile, /href=\{link.href\} \{\.\.\.external\}/);
   assert.match(profile, /proyecto completo en el portafolio personal/);
   assert.match(profile, /<h1|PageHero/);
+  assert.match(profile, /spaceApps2026\.blogSlug/);
+  assert.match(profile, /Primer lugar en la sede CDMX del NASA Space Apps Challenge 2026/);
   const data = readFileSync('src/data/authors.ts', 'utf8');
   assert.match(data, /fernandoperalta\.xyz\/es\/casos-de-estudio/);
   assert.match(data, /portfolio: 'https:\/\/fernandoperalta\.xyz\/es\/'/);

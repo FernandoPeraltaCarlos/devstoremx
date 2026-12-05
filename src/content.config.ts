@@ -39,6 +39,7 @@ const blog = defineCollection({
     heroImageAlt: z.string(),
     heroImageCredit: z.string().optional(),
     category: z.string(),
+    recognition: z.enum(['nasa-space-apps-cdmx-2026']).optional(),
     relatedService: z.string(),
     relatedServices: z.array(z.string()).default([]),
     faqs: z.array(faq).min(3),

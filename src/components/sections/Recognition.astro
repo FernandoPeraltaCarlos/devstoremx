@@ -3,7 +3,9 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import { spaceApps2026 } from '../../data/recognition';
 
-const { image, projectSummary, status, officialTeamUrl, blogSlug } = spaceApps2026;
+const { image, projectSummary, status, officialTeamUrl, blogSlug, sources } = spaceApps2026;
+const press = sources.filter((source) => source.outlet !== 'LinkedIn');
+const pressLabels: Record<string, string> = { 'Obsidiana Digital': 'Obsidiana', 'La Crónica de Hoy': 'La Crónica' };
 ---
 <section id="reconocimiento" class="relative isolate overflow-hidden border-b border-line-dark bg-night text-cloud" aria-labelledby="reconocimiento-titulo">
   <div class="orbital-backdrop pointer-events-none absolute inset-x-0 top-0 h-[clamp(20rem,47vw,40rem)]" aria-hidden="true">
@@ -27,16 +29,35 @@ const { image, projectSummary, status, officialTeamUrl, blogSlug } = spaceApps20
           Primer lugar en la sede CDMX del NASA Space Apps Challenge
         </h2>
         <div data-reveal data-reveal-delay="100" class="mt-5 max-w-[64ch] space-y-3 text-base leading-7 text-cloud sm:text-lg">
-          <p>Ganamos el primer lugar en la sede CDMX del NASA Space Apps Challenge 2026 y Earth Trends obtuvo una nominación en la etapa global. La Facultad de Ingeniería de la UNAM albergó el encuentro local de este hackatón internacional, en el que los equipos resuelven retos con datos abiertos de la NASA.</p>
+          <p>El equipo de Devstoremx participó en el NASA Space Apps Challenge 2026, el hackatón internacional que se celebró el 14 y 15 de noviembre en el Anexo de la Facultad de Ingeniería de la UNAM. La sede CDMX reunió a equipos que resolvieron retos con datos abiertos de la NASA; el jurado local nos dio el primer lugar y el proyecto quedó nominado en la etapa global.</p>
           <p>{projectSummary}</p>
         </div>
-        <div data-reveal data-reveal-delay="160" class="mt-6">
+        <div data-reveal data-reveal-delay="160" class="mt-6 flex flex-col gap-4">
           <Button href={`/blog/${blogSlug}`} variant="hero" arrow class="w-full sm:w-auto">Cómo construimos Earth Trends</Button>
+          <p class="text-sm leading-6 text-muted-dark">
+            En medios:
+            {press.map((source, index) => (
+              <span class="whitespace-nowrap">
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                <a href={source.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-periwinkle underline decoration-periwinkle/60 underline-offset-4 hover:text-periwinkle-hover">{pressLabels[source.outlet] ?? source.outlet}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+              </span>
+            ))}
+          </p>
         </div>
       </div>
 
       <figure data-reveal="right" class="min-w-0 lg:mt-24">
-        <img src={image.src} alt={image.alt} width="1600" height="900" loading="lazy" decoding="async" class="block h-auto w-full rounded-card border border-cloud/20 bg-night" />
+        <img
+          src={image.src}
+          srcset={`${image.srcSmall} 800w, ${image.src} 1600w`}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt={image.alt}
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          class="block h-auto w-full rounded-card border border-cloud/20 bg-night"
+        />
         <figcaption class="mt-3">
           <p class="text-xs leading-5 text-muted-dark">{image.credit}</p>
           <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 border-t border-line-dark pt-1">

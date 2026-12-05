@@ -1,7 +1,7 @@
 ---
 title: Primer lugar en NASA Space Apps CDMX 2026
-metaTitle: Devstoremx, primer lugar en NASA Space Apps CDMX 2026 | Devstoremx
-metaDescription: "Earth Trends ganó el primer lugar en la sede Ciudad de México del NASA Space Apps 2026. Una plataforma con datos de la NASA que avanzó a la evaluación global."
+metaTitle: "NASA Space Apps CDMX 2026: primer lugar para Earth Trends | Devstoremx"
+metaDescription: "Earth Trends, de Devstoremx, ganó el primer lugar en la sede CDMX del NASA Space Apps 2026 con datos de la NASA y quedó nominado en la evaluación global."
 h1: Devstoremx ganó el primer lugar de la sede Ciudad de México del NASA Space Apps Challenge 2026
 intro: >
   El 15 de noviembre de 2026, Earth Trends, la plataforma que construimos con datos abiertos de la NASA, obtuvo el primer lugar de la sede Ciudad de México del NASA Space Apps Challenge 2026.
@@ -13,6 +13,7 @@ heroImage: /blog/nasa-space-apps-cdmx-2026.webp
 heroImageAlt: Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.
 heroImageCredit: "Foto: equipo Devstoremx en la sede CDMX, Facultad de Ingeniería de la UNAM."
 category: Noticias
+recognition: nasa-space-apps-cdmx-2026
 relatedService: apps-web
 relatedServices:
   - integraciones

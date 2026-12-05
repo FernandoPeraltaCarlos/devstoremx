@@ -7,6 +7,7 @@ import PageHero from '../../components/content/PageHero.astro';
 import Contact from '../../components/sections/Contact.astro';
 import { authorProfiles } from '../../data/authors';
 import { memberSlug, team } from '../../data/landing';
+import { spaceApps2026 } from '../../data/recognition';
 import { formatDate } from '../../lib/seo';
 import { authorProjects } from '../../lib/author-projects';
 import ProjectCard from '../../components/content/ProjectCard.astro';
@@ -67,6 +68,13 @@ const projects = authorProjects.filter((project) => project.author === slug);
             <p class="text-[1.0625rem] leading-8 text-muted">
               Si tu proyecto es una tienda, revisa el servicio de <a class="font-semibold text-brand underline underline-offset-4" href="/shopify">Shopify</a>; si es un sitio de negocio, el de <a class="font-semibold text-brand underline underline-offset-4" href="/paginas-web">páginas web</a>.
             </p>
+            {slug === 'fernando-peralta' && (
+              <aside class="mt-2 rounded-[10px] border border-line bg-white p-5 sm:p-6" aria-label="Reconocimiento del equipo">
+                <p class="eyebrow text-brand">Reconocimiento</p>
+                <p class="mt-2 text-base leading-7 text-ink">Primer lugar en la sede CDMX del NASA Space Apps Challenge 2026 con Earth Trends, nominado en la etapa global.</p>
+                <a href={`/blog/${spaceApps2026.blogSlug}`} class="mt-3 inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4 hover:text-primary-hover">Leer cómo lo construimos</a>
+              </aside>
+            )}
           </div>
         </div>
       </section>

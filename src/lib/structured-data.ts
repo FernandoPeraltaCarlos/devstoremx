@@ -50,6 +50,7 @@ export interface StructuredInput {
     authorSlug: string;
     image?: string;
     serviceIds?: string[];
+    recognition?: 'nasa-space-apps-cdmx-2026';
   };
   blogPosts?: readonly { headline: string; href: string; datePublished: Date; authorSlug: string; image: string }[];
 }
@@ -73,6 +74,7 @@ function personNode(origin: string, member: (typeof team)[number]) {
   else if (portfolio || linkedin) person.url = portfolio || linkedin;
   if (sameAs.length) person.sameAs = sameAs;
   if (profile) person.knowsAbout = [...profile.knowsAbout];
+  if (slug === 'fernando-peralta') person.award = [spaceApps2026.award];
   if (member.bio) person.description = member.bio;
   return person;
 }
@@ -285,7 +287,7 @@ export function buildStructuredGraph(input: StructuredInput) {
     const author = team.find((member) => memberSlug(member.image) === input.article?.authorSlug);
     if (author) graph.push(personNode(origin, author));
     webpage.about = { '@id': `${pageUrl}#article` };
-    graph.push({
+    const articleNode: Record<string, unknown> = {
       '@type': 'BlogPosting',
       '@id': `${pageUrl}#article`,
       headline: input.article.headline,
@@ -302,7 +304,55 @@ export function buildStructuredGraph(input: StructuredInput) {
         const service = services.find((item) => item.href === `/${id}`);
         return service ? [{ '@type': 'Service', '@id': `${origin}${service.href}`, name: service.title, url: `${origin}${service.href}`, provider: { '@id': organizationId } }] : [];
       }),
-    });
+    };
+
+    if (input.article.recognition === 'nasa-space-apps-cdmx-2026') {
+      const eventId = `${origin}/#nasa-space-apps-cdmx-2026`;
+      const projectId = `${origin}/#earth-trends`;
+      articleNode.mentions = [{ '@id': eventId }, { '@id': projectId }];
+      articleNode.citation = spaceApps2026.sources
+        .filter((source) => source.outlet !== 'LinkedIn')
+        .map((source) => ({
+          '@type': 'NewsArticle',
+          headline: source.title,
+          url: source.url,
+          ...(source.author ? { author: { '@type': 'Person', name: source.author } } : {}),
+          ...(source.date ? { datePublished: source.date } : {}),
+          publisher: { '@type': 'Organization', name: source.outlet },
+        }));
+      graph.push(
+        {
+          '@type': 'Event',
+          '@id': eventId,
+          name: `${spaceApps2026.event}, sede CDMX`,
+          description: `Sede local Ciudad de México del ${spaceApps2026.event}, celebrada en ${spaceApps2026.venue}.`,
+          startDate: spaceApps2026.startDate,
+          endDate: spaceApps2026.endDate,
+          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          eventStatus: 'https://schema.org/EventScheduled',
+          location: {
+            '@type': 'Place',
+            name: spaceApps2026.venue,
+            address: { '@type': 'PostalAddress', addressLocality: 'Ciudad de México', addressCountry: 'MX' },
+          },
+          organizer: { '@type': 'Organization', name: spaceApps2026.organizer },
+          about: { '@id': projectId },
+        },
+        {
+          '@type': 'CreativeWork',
+          '@id': projectId,
+          name: spaceApps2026.project,
+          description: spaceApps2026.projectSummary,
+          creator: { '@id': organizationId },
+          contributor: spaceApps2026.team.map((member) => ({ '@type': 'Person', name: member.name })),
+          award: spaceApps2026.award,
+          subjectOf: { '@id': `${pageUrl}#article` },
+          url: spaceApps2026.officialTeamUrl,
+        },
+      );
+    }
+
+    graph.push(articleNode);
   }
 
   if (input.blogPosts?.length) {

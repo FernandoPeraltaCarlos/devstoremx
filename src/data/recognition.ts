@@ -21,6 +21,8 @@ export interface Recognition {
   edition: string;
   theme: string;
   dates: string;
+  startDate: string;
+  endDate: string;
   venue: string;
   organizer: string;
   challenge: string;
@@ -30,7 +32,7 @@ export interface Recognition {
   status: string;
   officialTeamUrl: string;
   appUrl?: string;
-  image: { src: string; alt: string; credit: string };
+  image: { src: string; srcSmall: string; alt: string; credit: string };
   team: RecognitionMember[];
   sources: RecognitionSource[];
   blogSlug: 'devstoremx-primer-lugar-nasa-space-apps-cdmx-2026';
@@ -48,6 +50,8 @@ export const spaceApps2026: Recognition = {
   edition: 'Sexta edición en la Ciudad de México',
   theme: 'The Next Frontier',
   dates: '14 y 15 de noviembre de 2026',
+  startDate: '2026-11-14',
+  endDate: '2026-11-15',
   venue: 'Anexo de la Facultad de Ingeniería de la UNAM',
   organizer: 'Asociación Aeroespacial de la Facultad de Ingeniería (AAFI)',
   challenge: 'Be An Earth System Trend Detective!',
@@ -58,6 +62,7 @@ export const spaceApps2026: Recognition = {
   officialTeamUrl: 'https://www.spaceappschallenge.org/2026/find-a-team/devstoremx/',
   image: {
     src: '/reconocimientos/nasa-space-apps-cdmx-2026.webp',
+    srcSmall: '/reconocimientos/nasa-space-apps-cdmx-2026-800.webp',
     alt: 'Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.',
     credit: 'Foto: equipo Devstoremx en la sede CDMX, Facultad de Ingeniería de la UNAM.',
   },

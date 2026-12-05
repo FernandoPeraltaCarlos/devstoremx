@@ -43,6 +43,7 @@ export const authorProfiles: Record<string, AuthorProfile> = {
       { label: 'Experiencia', value: 'Más de 7 años desarrollando sitios y tiendas' },
       { label: 'Especialidad', value: 'Shopify: temas desde cero con Liquid' },
       { label: 'En Devstoremx', value: 'Technical Lead y fundador' },
+      { label: 'Reconocimiento', value: 'Primer lugar en la sede CDMX del NASA Space Apps Challenge 2026' },
     ],
     specialties: [
       {
