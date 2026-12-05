@@ -37,6 +37,7 @@ const blog = defineCollection({
     updatedAt: z.coerce.date(),
     heroImage: z.string(),
     heroImageAlt: z.string(),
+    heroImageCredit: z.string().optional(),
     category: z.string(),
     relatedService: z.string(),
     relatedServices: z.array(z.string()).default([]),

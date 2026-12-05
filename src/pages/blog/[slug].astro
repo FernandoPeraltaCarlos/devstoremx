@@ -75,7 +75,7 @@ const more = posts.filter((item) => item.id !== post.id)
         </div>
         <figure class="article-cover">
           <img src={post.data.heroImage} alt={post.data.heroImageAlt} width="1200" height="630" loading="eager" fetchpriority="high" />
-          <figcaption>{post.data.heroImageAlt} <span>Ilustración editorial.</span></figcaption>
+          <figcaption>{post.data.heroImageAlt} <span>{post.data.heroImageCredit ?? 'Ilustración editorial.'}</span></figcaption>
         </figure>
       </header>
       <div class="article-layout container-reading">

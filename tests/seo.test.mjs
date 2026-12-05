@@ -291,6 +291,13 @@ test('los servicios y las entradas de blog tienen texto útil, sin precios ni ni
   for (const id of serviceIds) assert.equal(covered.has(id), true, `falta una entrada relacionada para ${id}`);
 });
 
+test('las portadas sin crédito siguen marcadas como ilustración', () => {
+  const page = readFileSync('src/pages/blog/[slug].astro', 'utf8');
+  assert.match(page, /heroImageCredit \?\? 'Ilustración editorial\.'/);
+  const config = readFileSync('src/content.config.ts', 'utf8');
+  assert.match(config, /heroImageCredit: z\.string\(\)\.optional\(\)/);
+});
+
 test('las URLs editoriales anteriores tienen un reemplazo directo, excluido del sitemap viejo', () => {
   const files = new Set(readdirSync('src/content/blog').filter((name) => name.endsWith('.md')).map((name) => `/blog/${name.replace(/\.md$/, '')}`));
   assert.equal(files.size, 20);
