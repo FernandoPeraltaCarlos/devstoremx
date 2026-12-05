@@ -1,80 +1,90 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
-import { authorPath } from '../../data/authors';
+import Icon from '../ui/Icon.astro';
 import { spaceApps2026 } from '../../data/recognition';
 
-const { image, team, sources } = spaceApps2026;
-const press = sources.filter((source) => source.outlet !== 'LinkedIn');
-const pressLabels: Record<string, string> = { 'Obsidiana Digital': 'Obsidiana', 'La Crónica de Hoy': 'La Crónica' };
+const { image, projectSummary, status, officialTeamUrl, blogSlug } = spaceApps2026;
 ---
-<section id="reconocimiento" class="section-space border-y border-line bg-white" aria-label="Reconocimiento">
-  <div class="container-page">
-    <SectionHeading eyebrow="Reconocimiento" title="Primer lugar en NASA Space Apps CDMX 2026." description={spaceApps2026.projectSummary} />
-    <div class="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-16">
-      <figure data-reveal="left" class="m-0 flex min-w-0 flex-col">
-        <div class="relative overflow-hidden rounded-[10px] bg-night">
-          <img src={image.src} alt={image.alt} width="1600" height="900" loading="lazy" decoding="async" class="block h-auto w-full object-cover" />
-          <span class="absolute top-3 left-3 inline-flex items-center gap-2 rounded-[4px] bg-night/85 px-2.5 py-1.5 font-mono text-[0.6875rem] font-bold tracking-[0.06em] text-cloud uppercase backdrop-blur-sm sm:top-4 sm:left-4">
-            <span class="h-1.5 w-1.5 shrink-0 bg-sky" aria-hidden="true"></span>
-            1.er lugar · Sede CDMX
-          </span>
+<section id="reconocimiento" class="relative isolate overflow-hidden border-b border-line-dark bg-night text-cloud" aria-labelledby="reconocimiento-titulo">
+  <div class="orbital-backdrop pointer-events-none absolute inset-x-0 top-0 h-[clamp(20rem,47vw,40rem)]" aria-hidden="true">
+    <img
+      src="/reconocimientos/horizonte-pacifico.webp"
+      srcset="/reconocimientos/horizonte-pacifico-800.webp 800w, /reconocimientos/horizonte-pacifico.webp 1920w"
+      sizes="100vw"
+      alt=""
+      width="1920"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+      class="block h-full w-full object-cover"
+    />
+  </div>
+
+  <div class="container-page relative pt-36 pb-10 sm:pt-44 sm:pb-14 lg:pt-24 lg:pb-16">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12 xl:gap-16">
+      <div class="min-w-0">
+        <h2 id="reconocimiento-titulo" data-reveal="blur" class="text-[1.75rem] leading-[1.16] font-bold tracking-[-0.025em] text-balance min-[400px]:text-[1.875rem] sm:text-[2.5rem] lg:text-5xl">
+          Primer lugar en la sede CDMX del NASA Space Apps Challenge
+        </h2>
+        <div data-reveal data-reveal-delay="100" class="mt-5 max-w-[64ch] space-y-3 text-base leading-7 text-cloud sm:text-lg">
+          <p>Ganamos el primer lugar en la sede CDMX del NASA Space Apps Challenge 2026 y Earth Trends obtuvo una nominación en la etapa global. La Facultad de Ingeniería de la UNAM albergó el encuentro local de este hackatón internacional, en el que los equipos resuelven retos con datos abiertos de la NASA.</p>
+          <p>{projectSummary}</p>
         </div>
-        <figcaption class="mt-3 text-xs leading-5 text-muted">{image.credit}</figcaption>
-      </figure>
-      <div data-reveal="right" data-reveal-delay="120" class="flex min-w-0 flex-col gap-7">
-        <dl class="grid gap-5 border-y border-line py-6 sm:grid-cols-2 sm:gap-x-8">
-          <div>
-            <dt class="font-mono text-[0.6875rem] font-bold tracking-[0.1em] text-brand uppercase">Reto</dt>
-            <dd class="mt-1.5 text-[0.9375rem] leading-6 text-ink">{spaceApps2026.challenge}</dd>
-          </div>
-          <div>
-            <dt class="font-mono text-[0.6875rem] font-bold tracking-[0.1em] text-brand uppercase">Proyecto</dt>
-            <dd class="mt-1.5 text-[0.9375rem] leading-6 text-ink">{spaceApps2026.project}</dd>
-          </div>
-          <div class="sm:col-span-2">
-            <dt class="font-mono text-[0.6875rem] font-bold tracking-[0.1em] text-brand uppercase">Stack</dt>
-            <dd class="mt-2">
-              <ul class="flex flex-wrap gap-2">
-                {spaceApps2026.stack.map((item) => <li class="rounded-[4px] border border-line bg-surface-sunken px-2 py-1 font-mono text-[0.75rem] leading-4 text-muted">{item}</li>)}
-              </ul>
-            </dd>
-          </div>
-          <div class="sm:col-span-2">
-            <dt class="font-mono text-[0.6875rem] font-bold tracking-[0.1em] text-brand uppercase">Estado</dt>
-            <dd class="mt-1.5 text-[0.9375rem] leading-6 text-ink">{spaceApps2026.status}</dd>
-          </div>
-        </dl>
-        <div>
-          <p class="eyebrow text-brand">Equipo</p>
-          <p class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.9375rem] leading-6 text-ink">
-            {team.map((member, index) => {
-              // /equipo solo publica perfiles con página propia; el resto queda como texto.
-              const href = member.profileSlug ? authorPath(member.profileSlug) : undefined;
-              return (
-                <span class="inline-flex min-w-0 items-baseline gap-2">
-                  {index > 0 && <span aria-hidden="true" class="text-line-strong">·</span>}
-                  {href
-                    ? <a href={href} class="font-semibold text-brand underline decoration-line underline-offset-4 hover:text-primary-hover">{member.name}</a>
-                    : <span>{member.name}</span>}
-                </span>
-              );
-            })}
-          </p>
-        </div>
-        <div class="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <Button href={`/blog/${spaceApps2026.blogSlug}`} arrow class="w-full sm:w-auto">Leer la historia completa</Button>
-          <p class="text-sm leading-6 text-muted">
-            En medios:
-            {press.map((source, index) => (
-              <span class="whitespace-nowrap">
-                {index > 0 && <span aria-hidden="true"> · </span>}
-                <a href={source.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand underline decoration-line underline-offset-4 hover:text-primary-hover">{pressLabels[source.outlet] ?? source.outlet}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-              </span>
-            ))}
-          </p>
+        <div data-reveal data-reveal-delay="160" class="mt-6">
+          <Button href={`/blog/${blogSlug}`} variant="hero" arrow class="w-full sm:w-auto">Cómo construimos Earth Trends</Button>
         </div>
       </div>
+
+      <figure data-reveal="right" class="min-w-0 lg:mt-24">
+        <img src={image.src} alt={image.alt} width="1600" height="900" loading="lazy" decoding="async" class="block h-auto w-full rounded-card border border-cloud/20 bg-night" />
+        <figcaption class="mt-3">
+          <p class="text-xs leading-5 text-muted-dark">{image.credit}</p>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 border-t border-line-dark pt-1">
+            <p class="text-sm leading-6 font-semibold">{status}</p>
+            <a href={officialTeamUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-periwinkle underline decoration-periwinkle/60 underline-offset-4 hover:text-periwinkle-hover">
+              Ficha oficial del equipo
+              <Icon name="external" size={16} class="shrink-0" />
+              <span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </figcaption>
+      </figure>
     </div>
+    <p class="mt-5 text-xs leading-5 text-muted-dark lg:text-right">
+      <a href="https://science.nasa.gov/earth/earth-observatory/nighttime-over-the-eastern-pacific-154648/" class="underline underline-offset-4 hover:text-cloud">Imagen orbital de NASA Earth Observatory</a>
+    </p>
   </div>
 </section>
+
+<style>
+  .orbital-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 16%,
+      color-mix(in srgb, var(--color-night) 42%, transparent) 30%,
+      var(--color-night) 70%
+    );
+  }
+
+  @media (min-width: 64rem) {
+    .orbital-backdrop::after {
+      background:
+        linear-gradient(
+          to right,
+          var(--color-night) 12%,
+          color-mix(in srgb, var(--color-night) 92%, transparent) 38%,
+          color-mix(in srgb, var(--color-night) 75%, transparent) 50%,
+          transparent 80%
+        ),
+        linear-gradient(
+          to bottom,
+          transparent 8%,
+          color-mix(in srgb, var(--color-night) 20%, transparent) 30%,
+          var(--color-night) 88%
+        );
+    }
+  }
+</style>

@@ -28,6 +28,7 @@ export interface Recognition {
   projectSummary: string;
   stack: string[];
   status: string;
+  officialTeamUrl: string;
   appUrl?: string;
   image: { src: string; alt: string; credit: string };
   team: RecognitionMember[];
@@ -37,7 +38,7 @@ export interface Recognition {
 
 /**
  * Hechos verificados del NASA Space Apps Challenge 2026, sede local Ciudad de México.
- * Fuentes: Obsidiana Digital, La Crónica de Hoy y la publicación de LinkedIn del equipo.
+ * Fuentes: ficha oficial del equipo, Obsidiana Digital, La Crónica de Hoy y LinkedIn.
  * El alcance siempre es local: nunca se describe como una victoria global.
  */
 export const spaceApps2026: Recognition = {
@@ -51,10 +52,10 @@ export const spaceApps2026: Recognition = {
   organizer: 'Asociación Aeroespacial de la Facultad de Ingeniería (AAFI)',
   challenge: 'Be An Earth System Trend Detective!',
   project: 'Earth Trends',
-  projectSummary: 'Plataforma web que usa datos de la NASA para analizar precipitación y temperatura en México y detectar posibles sequías.',
+  projectSummary: 'En dos días, el equipo creó Earth Trends, un prototipo para explorar señales de sequía en México con mapas interactivos. Al elegir una región y un periodo, se puede ver cómo han cambiado las lluvias y la temperatura sin tener que procesar archivos satelitales.',
   stack: ['Python', 'FastAPI', 'Docker', 'Next.js', 'MCP', 'GPM IMERG', 'MERRA-2'],
-  status: 'Nominado en la evaluación global de NASA Space Apps 2026',
-  // D5: sin URL pública estable. No se enlaza el enlace corto de LinkedIn.
+  status: 'Proyecto nominado en la etapa global',
+  officialTeamUrl: 'https://www.spaceappschallenge.org/2026/find-a-team/devstoremx/',
   image: {
     src: '/reconocimientos/nasa-space-apps-cdmx-2026.webp',
     alt: 'Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.',

@@ -29,7 +29,7 @@ test('recognition-team: seis integrantes y tres slugs de perfil previstos', () =
 
 test('recognition-sources: fuentes HTTPS canónicas, sin enlaces cortos', () => {
   assert.equal(spaceApps2026.sources.length, 3);
-  const urls = spaceApps2026.sources.map((source) => source.url);
+  const urls = [spaceApps2026.officialTeamUrl, ...spaceApps2026.sources.map((source) => source.url)];
   if (spaceApps2026.appUrl) urls.push(spaceApps2026.appUrl);
   for (const url of urls) {
     assert.equal(url.startsWith('https://'), true, url);
@@ -55,6 +55,7 @@ test('recognition-post: la entrada publica el alcance local y las fuentes', () =
   for (const source of spaceApps2026.sources) {
     assert.equal(raw.includes(source.url), true, source.url);
   }
+  assert.ok(body.includes(spaceApps2026.officialTeamUrl));
   assert.doesNotMatch(raw, /Janice|lnkd\.in/);
   assert.ok((body.match(/^## /gm) ?? []).length >= 8, 'ocho secciones H2');
   for (const [, slug] of body.matchAll(/\]\(\/equipo\/([^)]+)\)/g)) {
@@ -62,10 +63,10 @@ test('recognition-post: la entrada publica el alcance local y las fuentes', () =
   }
 });
 
-test('home-includes-recognition: la sección vive entre Sobre nosotros y el video', () => {
+test('home-includes-recognition: la sección vive arriba de Sobre nosotros', () => {
   const index = readFileSync('src/pages/index.astro', 'utf8');
   assert.match(index, /import Recognition from '\.\.\/components\/sections\/Recognition\.astro';/);
-  assert.match(index, /<About \/><Recognition \/><Video \/>/);
+  assert.match(index, /<DashboardShowcase \/><Recognition \/><About \/>/);
   const component = readFileSync('src/components/sections/Recognition.astro', 'utf8');
-  assert.match(component, /authorPath\(member\.profileSlug\)/);
+  assert.match(component, /href=\{officialTeamUrl\}/);
 });

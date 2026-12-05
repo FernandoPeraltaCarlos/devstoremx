@@ -83,6 +83,8 @@ El primer lugar fue del equipo completo. En la foto de portada estamos las seis 
 
 Después de la premiación local, los proyectos seleccionados pasaron a la evaluación global del NASA Space Apps Challenge. La lista de nominados se publicó el 3 de diciembre y Earth Trends quedó nominado.
 
+Puedes consultar la [ficha oficial de Devstoremx en NASA Space Apps](https://www.spaceappschallenge.org/2026/find-a-team/devstoremx/).
+
 La distinción importa, pero no cambia el alcance de lo que ganamos. El primer lugar es de la sede Ciudad de México. La evaluación global es otra etapa y no la presentamos como una victoria que no tenemos. Si el proyecto avanza, lo contaremos con la misma precisión.
 
 Mientras tanto, la experiencia deja una idea que sí podemos aplicar todos los días: una plataforma de datos no empieza con la tecnología, sino con una pregunta bien definida y con un usuario que necesita tomar una decisión.
