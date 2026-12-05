@@ -14,6 +14,7 @@ import {
   technologies,
 } from '../data/landing.ts';
 import { authorPath, authorProfiles } from '../data/authors.ts';
+import { spaceApps2026 } from '../data/recognition.ts';
 import { authorProjects, projectPath, type AuthorProject } from './author-projects.ts';
 import { absoluteUrl } from './seo.ts';
 
@@ -123,6 +124,7 @@ export function buildStructuredGraph(input: StructuredInput) {
       value: shopifyPartner.id,
     };
   }
+  organization.award = [spaceApps2026.award];
   if (sameAs.length) organization.sameAs = sameAs;
   if (email) organization.email = email;
   if (phone) organization.telephone = phone;

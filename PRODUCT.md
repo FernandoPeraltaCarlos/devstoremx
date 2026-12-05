@@ -41,7 +41,7 @@ Es Shopify Partner (ID 2475594) y combina tiendas, sitios, apps, automatizacione
 
 - Trece servicios: desarrollo web, páginas web, landing pages, ecommerce, Shopify, WordPress, email templates, automatizaciones, apps móviles, mantenimiento web, apps web, integraciones y plantillas PDF.
 - Una página por servicio con contenido, preguntas frecuentes y servicios relacionados.
-- Blog con 17 entradas escritas por Fernando Peralta, enfocadas en identificar cuándo contratar, no en tutoriales de implementación.
+- Blog con 21 entradas escritas por Fernando Peralta, enfocadas en identificar cuándo contratar, no en tutoriales de implementación.
 - Perfiles de los cuatro integrantes y 23 proyectos individuales del portafolio de Fernando, presentados como experiencia suya, no como casos de Devstoremx.
 - Dashboard de ejemplo con datos ficticios (Café Altura) que muestra etapas, entregables, actividad, hitos y archivos.
 - Formulario de contacto con Resend, WhatsApp, teléfono, correo y LinkedIn.
@@ -54,7 +54,8 @@ Es Shopify Partner (ID 2475594) y combina tiendas, sitios, apps, automatizacione
 - El aviso de privacidad sigue marcado como borrador para revisión legal.
 - No hay precios, paquetes ni tarifas publicadas; el costo se define en la propuesta.
 - No existen casos de estudio, testimonios, logos de clientes ni métricas propias autorizadas. Los 23 proyectos del portafolio pertenecen a la trayectoria individual de Fernando y deben atribuirse a él.
-- No se deben inventar clientes, resultados, premios, años de operación ni niveles de Shopify Partner.
+- El único premio verificado es el primer lugar de la sede local CDMX del NASA Space Apps Challenge 2026 (fuentes: Obsidiana, La Crónica, LinkedIn). No se describe como victoria global ni se atribuye a integrantes ajenos al equipo del reto.
+- No se deben inventar clientes, resultados, años de operación ni niveles de Shopify Partner.
 
 **Decisiones abiertas**
 
@@ -76,7 +77,8 @@ Es Shopify Partner (ID 2475594) y combina tiendas, sitios, apps, automatizacione
 
 - Cuatro integrantes reales con fotografía, cargo y LinkedIn: Fernando Peralta (Technical Lead y fundador), Miriam Medina, Hazel Vázquez y Janice García (Full Stack Developers).
 - Perfil extenso de Fernando con trayectoria verificable y enlaces a casos de estudio en su portafolio externo (`fernandoperalta.xyz`).
-- 17 entradas de blog firmadas por Fernando, con preguntas frecuentes y enlaces a servicios.
+- 21 entradas de blog firmadas por Fernando, con preguntas frecuentes y enlaces a servicios.
+- Primer lugar de la sede local Ciudad de México del NASA Space Apps Challenge 2026 con Earth Trends, nominado en la evaluación global. Equipo de seis personas; fuentes en Obsidiana, La Crónica y LinkedIn.
 - 13 páginas de servicio con contenido comercial y preguntas frecuentes.
 - Dashboard de ejemplo con datos ficticios; no es un caso de cliente.
 - No hay casos de estudio, testimonios, logos, métricas ni resultados propios de Devstoremx autorizados para publicar. Esa ausencia debe mantenerse explícita hasta que exista autorización.

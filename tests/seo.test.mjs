@@ -159,6 +159,7 @@ test('el grafo de la portada usa Devstoremx y las URLs reales de servicio', () =
   const organization = nodes.find((node) => Array.isArray(node['@type']) && node['@type'].includes('Organization'));
   assert.equal(organization.name, 'Devstoremx');
   assert.deepEqual(organization.alternateName, ['devstore mx', 'DevStore MX']);
+  assert.deepEqual(organization.award, ['Primer lugar, NASA Space Apps Challenge 2026, sede local Ciudad de México']);
   const ecommerce = nodes.find((node) => node['@type'] === 'Service' && node.name === 'Ecommerce');
   assert.equal(ecommerce.url, `${origin}/tienda-en-linea`);
   assert.equal(ecommerce['@id'], ecommerce.url);
