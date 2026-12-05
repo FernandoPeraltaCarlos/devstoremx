@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { spaceApps2026 } from '../src/data/recognition.ts';
 
@@ -38,4 +38,22 @@ test('recognition-sources: fuentes HTTPS canónicas, sin enlaces cortos', () => 
   for (const host of ['obsidianadigital.mx', 'cronica.com.mx', 'linkedin.com']) {
     assert.equal(hosts.some((value) => value.endsWith(host)), true, host);
   }
+});
+
+const postFile = `src/content/blog/${spaceApps2026.blogSlug}.md`;
+
+test('recognition-post: la entrada publica el alcance local y las fuentes', () => {
+  assert.equal(existsSync(postFile), true);
+  const raw = readFileSync(postFile, 'utf8');
+  const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  assert.ok(match, 'frontmatter de la entrada');
+  const [, frontmatter, body] = match;
+  assert.match(frontmatter, /^metaTitle: .*(?:CDMX|Ciudad de México)/m);
+  assert.match(frontmatter, /^metaDescription: .*(?:CDMX|Ciudad de México)/m);
+  assert.match(frontmatter, /^h1: .*(?:CDMX|Ciudad de México)/m);
+  for (const source of spaceApps2026.sources) {
+    assert.equal(raw.includes(source.url), true, source.url);
+  }
+  assert.doesNotMatch(raw, /Janice|lnkd\.in/);
+  assert.ok((body.match(/^## /gm) ?? []).length >= 8, 'ocho secciones H2');
 });

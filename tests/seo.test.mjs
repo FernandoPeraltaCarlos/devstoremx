@@ -300,7 +300,7 @@ test('las portadas sin crédito siguen marcadas como ilustración', () => {
 
 test('las URLs editoriales anteriores tienen un reemplazo directo, excluido del sitemap viejo', () => {
   const files = new Set(readdirSync('src/content/blog').filter((name) => name.endsWith('.md')).map((name) => `/blog/${name.replace(/\.md$/, '')}`));
-  assert.equal(files.size, 20);
+  assert.equal(files.size, 21);
   assert.equal(Object.keys(blogRedirects).length, 8);
   assert.equal(Object.hasOwn(blogRedirects, '/blog/como-hacer-una-pagina-web'), false);
   assert.equal(files.has('/blog/como-hacer-una-pagina-web'), true);
