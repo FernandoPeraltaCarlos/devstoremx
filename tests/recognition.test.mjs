@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { test } from 'node:test';
+import { spaceApps2026 } from '../src/data/recognition.ts';
+
+function strings(value, found = []) {
+  if (typeof value === 'string') found.push(value);
+  else if (Array.isArray(value)) for (const item of value) strings(item, found);
+  else if (value && typeof value === 'object') for (const item of Object.values(value)) strings(item, found);
+  return found;
+}
+
+test('recognition-scope: el alcance es la sede CDMX, nunca una victoria global', () => {
+  assert.match(spaceApps2026.award, /CDMX|Ciudad de México/);
+  assert.match(spaceApps2026.shortAward, /CDMX|Ciudad de México/);
+  for (const value of strings(spaceApps2026)) {
+    assert.doesNotMatch(value, /gan(ó|amos) (el )?NASA Space Apps(?! .*(CDMX|Ciudad de México))/i);
+  }
+});
+
+test('recognition-team: seis integrantes y solo tres con perfil', () => {
+  assert.equal(spaceApps2026.team.length, 6);
+  assert.equal(spaceApps2026.team.some((member) => /Janice/.test(member.name)), false);
+  const slugs = spaceApps2026.team.map((member) => member.profileSlug).filter(Boolean);
+  assert.deepEqual(slugs, ['fernando-peralta', 'hazel-vazquez', 'miriam-medina']);
+  for (const slug of slugs) assert.equal(existsSync(`public/team/${slug}.jpg`), true, slug);
+});
+
+test('recognition-sources: fuentes HTTPS canónicas, sin enlaces cortos', () => {
+  assert.equal(spaceApps2026.sources.length, 3);
+  const urls = spaceApps2026.sources.map((source) => source.url);
+  if (spaceApps2026.appUrl) urls.push(spaceApps2026.appUrl);
+  for (const url of urls) {
+    assert.equal(url.startsWith('https://'), true, url);
+    assert.doesNotMatch(url, /lnkd\.in/);
+  }
+  const hosts = spaceApps2026.sources.map((source) => new URL(source.url).host);
+  for (const host of ['obsidianadigital.mx', 'cronica.com.mx', 'linkedin.com']) {
+    assert.equal(hosts.some((value) => value.endsWith(host)), true, host);
+  }
+});
