@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
-import { defaultTitle, metaDescription, navigation, services, site } from '../src/data/landing.ts';
+import { defaultTitle, metaDescription, navigation, services, site, socialLinks } from '../src/data/landing.ts';
 import { buildStructuredGraph } from '../src/lib/structured-data.ts';
 import { sortRelatedPosts } from '../src/lib/blog.ts';
 import { spaceApps2026 } from '../src/data/recognition.ts';
@@ -428,4 +428,19 @@ test('la ciudad base solo va en datos estructurados y no aparece en texto visibl
   for (const file of ['src/components/sections/Footer.astro', 'src/pages/llms.txt.ts']) {
     assert.doesNotMatch(readFileSync(file, 'utf8'), /Ciudad de México|CDMX/, file);
   }
+});
+
+test('el footer enlaza las redes sociales con iconos del sistema', () => {
+  const footer = readFileSync('src/components/sections/Footer.astro', 'utf8');
+  assert.match(footer, /aria-label="Redes sociales"/);
+  assert.match(footer, /socialLinks\.map/);
+  const icon = readFileSync('src/components/ui/Icon.astro', 'utf8');
+  for (const link of socialLinks) {
+    assert.ok(link.href.startsWith('https://'), link.name);
+    assert.match(icon, new RegExp(`\\b${link.icon}:`));
+  }
+  assert.equal(socialLinks.find((link) => link.name === 'TikTok')?.handle, '@devstoremx_');
+  const graph = buildStructuredGraph({ origin, pathname: '/', variant: 'home' });
+  const organization = graph['@graph'].find((node) => Array.isArray(node['@type']) && node['@type'].includes('Organization'));
+  for (const link of socialLinks) assert.ok(organization.sameAs.includes(link.href), link.href);
 });

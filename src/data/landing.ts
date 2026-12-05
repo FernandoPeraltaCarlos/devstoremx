@@ -222,6 +222,13 @@ export const site = {
   baseLocality: 'Ciudad de México', // Solo datos estructurados (negocio con área de servicio, sin dirección visible); coincide con la ficha de Google.
 };
 
+export const socialLinks = [
+  { name: 'TikTok', handle: '@devstoremx_', href: 'https://www.tiktok.com/@devstoremx_', icon: 'tiktok' },
+  { name: 'Instagram', handle: 'devstoremx', href: 'https://www.instagram.com/devstoremx/', icon: 'instagram' },
+  { name: 'Facebook', handle: 'devstoremx', href: 'https://www.facebook.com/devstoremx', icon: 'facebook' },
+  { name: 'LinkedIn', handle: 'devstoremx', href: site.linkedinUrl, icon: 'linkedin' },
+] as const;
+
 // Devstoremx es Shopify Partner. El ID se publica en la página de Shopify, los datos estructurados y llms.txt.
 export const shopifyPartner = {
   registered: true,
@@ -286,7 +293,7 @@ export function metaDescription(): string {
 }
 
 export function organizationSameAs(): string[] {
-  return [...new Set([...site.sameAs, site.linkedinUrl, site.whatsappUrl].map((url) => url.trim()).filter(Boolean))];
+  return [...new Set([...site.sameAs, site.linkedinUrl, site.whatsappUrl, ...socialLinks.map((link) => link.href)].map((url) => url.trim()).filter(Boolean))];
 }
 
 export function postalAddress(location: string) {
