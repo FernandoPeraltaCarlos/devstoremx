@@ -54,7 +54,7 @@ export const spaceApps2026: Recognition = {
   projectSummary: 'Plataforma web que usa datos de la NASA para analizar precipitación y temperatura en México y detectar posibles sequías.',
   stack: ['Python', 'FastAPI', 'Docker', 'Next.js', 'MCP', 'GPM IMERG', 'MERRA-2'],
   status: 'Nominado en la evaluación global de NASA Space Apps 2026',
-  // D5: sin URL pública estable. No se enlaza el acortador lnkd.in.
+  // D5: sin URL pública estable. No se enlaza el enlace corto de LinkedIn.
   image: {
     src: '/reconocimientos/nasa-space-apps-cdmx-2026.webp',
     alt: 'Seis integrantes del equipo del reto con playeras azules frente al fondo de NASA Space Apps CDMX, en la Facultad de Ingeniería de la UNAM.',
