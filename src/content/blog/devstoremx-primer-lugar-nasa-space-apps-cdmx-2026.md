@@ -77,7 +77,7 @@ El equipo del reto estuvo formado por seis personas:
 - Abril Herrera.
 - Thania Elizabeth Arredondo Palacios.
 
-Cada persona aportó una parte distinta del trabajo: investigación del desafío, procesamiento de datos, interfaz, despliegue, narrativa y presentación. El primer lugar fue del equipo completo. En la foto de portada estamos las seis personas frente al fondo de la sede, con las playeras del evento.
+El primer lugar fue del equipo completo. En la foto de portada estamos las seis personas frente al fondo de la sede, con las playeras del evento.
 
 ## Lo que sigue
 
